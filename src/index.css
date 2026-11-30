@@ -1,0 +1,24 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: theme('fontFamily.sans');
+  }
+}
+
+@layer components {
+  .badge {
+    @apply inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold tracking-wide;
+  }
+  .badge-critical {
+    @apply badge bg-critical-bg text-critical;
+  }
+  .badge-watch {
+    @apply badge bg-watch-bg text-watch;
+  }
+  .badge-stable {
+    @apply badge bg-stable-bg text-stable;
+  }
+}
