@@ -6,6 +6,8 @@
 
 Speak a home visit → get a structured, triaged, tamper-evident health record, all on the device.
 
+**[Live demo → ashamitra-ai.vercel.app](https://ashamitra-ai.vercel.app)**
+
 ![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
@@ -298,9 +300,25 @@ Copy `.env.example` to `.env.local`:
 The repository is ready for Vercel: `vercel.json` sets the build, the SPA rewrite and the cross-origin isolation headers.
 
 1. Import the GitHub repository at [vercel.com/new](https://vercel.com/new). The framework is detected as **Vite**.
-2. Deploy. No environment variables are required.
+2. Add `VITE_ASR_MODEL_URL` (below) to enable live speech recognition, then deploy. Everything else needs no configuration.
 
-**About the speech model on hosted deploys.** The 365 MB model file exceeds GitHub's 100 MB file limit, so it is not in the repository. A hosted deploy runs everything except live speech recognition: samples, typed input, all four portals and the inspector. To enable speech recognition there, host the model files (`model.int8.onnx`, `tokens.txt`) on a CORS-enabled host you control and set `VITE_ASR_MODEL_URL`. Only the model weights are downloaded from that host; audio still never leaves the device.
+**About the speech model on hosted deploys.** The 365 MB model file exceeds GitHub's 100 MB file limit, so it is not in the repository. Hosted deploys load it from a CORS-enabled host set in `VITE_ASR_MODEL_URL`. The live demo uses the sherpa-onnx author's copy on Hugging Face:
+
+```
+VITE_ASR_MODEL_URL=https://huggingface.co/csukuangfj/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12/resolve/main
+```
+
+Set it in **Vercel → Project → Settings → Environment Variables**, then redeploy. Only the model weights are downloaded from that host, once per browser; recorded audio never leaves the device. Without the variable, the site still runs everything except live speech recognition.
+
+| | Local (`npm run fetch:asr`) | Live demo |
+| --- | --- | --- |
+| Model release | v2 (Feb 2026) | v1 (Nov 2025) |
+| Served from | This app (`public/models`) | Hugging Face |
+| Measured | 3.8 s audio → 3.7 s (1 thread) | 3.8 s audio → 1.6 s (4 threads) |
+
+To serve v2 on the live demo, upload `model.int8.onnx`, `tokens.txt` and `LICENSE` to your own Hugging Face model repo and point `VITE_ASR_MODEL_URL` at its `/resolve/main`.
+
+**On phones:** the first load downloads about 350 MB (use Wi-Fi) and recognition needs roughly 1 GB of free memory. Recent Android phones in Chrome work; low-end phones may stall the tab.
 
 ## Testing
 

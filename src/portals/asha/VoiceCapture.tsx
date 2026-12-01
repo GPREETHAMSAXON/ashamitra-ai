@@ -292,7 +292,7 @@ export function VoiceCapture() {
                     ? asr.message
                     : asr.state === 'error'
                       ? `Speech model failed: ${asr.message}`
-                      : 'About 350 MB, read once from this computer and kept in the browser cache. Speech never leaves the device.'}
+                      : 'About 350 MB, downloaded once and kept in this browser’s cache (use Wi-Fi). Speech never leaves the device.'}
                 </span>
               </>
             ) : (
